@@ -1,0 +1,15 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Local XAMPP database dump containing personal data / password hashes
+# Keep database/schema.sql committed; import database/bakery_db.sql directly into your cloud MySQL host.
+database/bakery_db.sql
+
+# IDE / duplicate vendor / OS files
+nbproject/
+PHPMailer-6.11.1 (1)/
+*.log
+.DS_Store
+Thumbs.db

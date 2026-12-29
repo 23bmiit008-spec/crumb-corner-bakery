@@ -1,0 +1,12 @@
+.git
+.gitignore
+.env
+.env.*
+database/
+nbproject/
+PHPMailer-6.11.1 (1)/
+README.md
+render.yaml
+*.log
+.DS_Store
+Thumbs.db

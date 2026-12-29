@@ -1,0 +1,18 @@
+Options -Indexes
+DirectoryIndex index.php home.php
+
+# Block direct HTTP access to internal/sensitive files and folders
+<FilesMatch "^(db\.php|auth_check\.php|Dockerfile|docker-entrypoint\.sh|render\.yaml|README\.md|\.env.*|\.gitignore|\.dockerignore|.*\.sql)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(database|src|nbproject)/ - [F,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
