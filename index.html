@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Crumb Corner Bakery — freshly baked cakes, brownies, cookies, and hot beverages from Bardoli, Gujarat." />
+  <title>Crumb Corner Bakery</title>
+  <link rel="icon" type="image/png" href="images/logo2.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --main: #f67280;
+      --main-dark: #e05666;
+      --nav: #ffb6b9;
+      --bg: #fff5f7;
+      --surface: #ffffff;
+      --card: #fff8f3;
+      --ink: #2f4858;
+      --muted: #6c7a89;
+      --gold: #d4af91;
+      --border: #f3d6da;
+      --eggless: #1f8a4c;
+      --egg: #b45309;
+      --shadow: 0 10px 30px rgba(47, 72, 88, 0.08);
+      --radius: 16px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 182, 185, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 0.75rem 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+
+    .brand img {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #fff;
+      background: #fff;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: #fff;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.25rem 0;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+      outline: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .cart-btn {
+      background: #fff;
+      color: var(--main-dark);
+      border: none;
+      border-radius: 999px;
+      padding: 0.5rem 1rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .cart-btn:hover {
+      transform: translateY(-1px);
+      background: #fff9fa;
+    }
+
+    .cart-badge {
+      background: var(--main);
+      color: #fff;
+      border-radius: 999px;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .demo-banner {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.82rem;
+      padding: 0.45rem 1rem;
+      color: var(--muted);
+    }
+
+    .demo-banner strong {
+      color: var(--main-dark);
+    }
+
+    .demo-banner a {
+      color: var(--main-dark);
+      text-decoration: underline;
+      font-weight: 500;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1200px;
+      margin: 2rem auto 1rem;
+      padding: 0 5%;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+
+    .hero-copy h1 span {
+      color: var(--main);
+    }
+
+    .hero-copy p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 1.5rem;
+      max-width: 500px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--main);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.78rem 1.6rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--main-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 0.75rem 1.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--main);
+      color: var(--main-dark);
+    }
+
+    .hero-slider {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      box-shadow: var(--shadow);
+      background: #ffe3e7;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+    }
+
+    .slider-dots {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .slider-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.55);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .slider-dot.active {
+      background: #fff;
+      transform: scale(1.2);
+    }
+
+    /* Sections */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3.5rem 5%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin-bottom: 0.45rem;
+      color: var(--ink);
+    }
+
+    .section-title span {
+      color: var(--main);
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Menu Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .chip {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .chip:hover {
+      border-color: var(--main);
+    }
+
+    .chip.active {
+      background: var(--main);
+      color: #fff;
+      border-color: var(--main);
+    }
+
+    .search-sort {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .search-sort input,
+    .search-sort select {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search-sort input:focus,
+    .search-sort select:focus {
+      border-color: var(--main);
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 36px rgba(47, 72, 88, 0.12);
+    }
+
+    .product-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #ffe8ec;
+      overflow: hidden;
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .product-card:hover .product-media img {
+      transform: scale(1.04);
+    }
+
+    .diet-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    .diet-badge.eggless {
+      color: var(--eggless);
+    }
+
+    .diet-badge.egg {
+      color: var(--egg);
+    }
+
+    .product-body {
+      padding: 1rem 1.1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      flex: 1;
+    }
+
+    .product-cat {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--main);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .product-body h3 {
+      font-size: 1.02rem;
+      line-height: 1.3;
+    }
+
+    .product-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .product-foot {
+      margin-top: 0.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .price {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .weight {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .add-btn {
+      background: var(--nav);
+      color: var(--ink);
+      border: none;
+      border-radius: 999px;
+      padding: 0.48rem 0.95rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .add-btn:hover {
+      background: var(--main);
+      color: #fff;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--muted);
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+    }
+
+    /* New Arrivals & Team & Reviews */
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .arrival-card,
+    .team-card,
+    .review-card,
+    .promise-card {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .arrival-card img,
+    .team-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .arrival-card h3,
+    .team-card h3 {
+      padding: 1rem 1rem 0.35rem;
+      text-align: center;
+      font-size: 1.05rem;
+    }
+
+    .team-card p {
+      padding: 0 1rem 1.2rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .review-card {
+      padding: 1.25rem;
+    }
+
+    .review-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.35rem;
+    }
+
+    .review-city {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .stars {
+      color: #f59e0b;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+      letter-spacing: 1px;
+    }
+
+    .review-card p {
+      font-size: 0.88rem;
+      color: #4b5563;
+    }
+
+    .journey-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      max-width: 900px;
+      margin: 0 auto 2rem;
+      text-align: center;
+      color: #445664;
+    }
+
+    .promise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .promise-card {
+      padding: 1.4rem 1.2rem;
+      text-align: center;
+    }
+
+    .promise-card .icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .promise-card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+      color: var(--main-dark);
+    }
+
+    .promise-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Contact */
+    .contact-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+    }
+
+    .contact-card iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
+      border: 0;
+    }
+
+    .contact-info {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 0.9rem;
+    }
+
+    .contact-info img {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--nav);
+    }
+
+    .contact-info a {
+      color: var(--main-dark);
+      font-weight: 500;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 2.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* Cart Dialog */
+    dialog.cart-dialog {
+      margin: auto 0 auto auto;
+      height: 100dvh;
+      max-height: 100dvh;
+      width: min(420px, 100vw);
+      border: none;
+      padding: 0;
+      background: #fff;
+      box-shadow: -10px 0 40px rgba(0, 0, 0, 0.18);
+      display: none;
+      flex-direction: column;
+    }
+
+    dialog.cart-dialog[open] {
+      display: flex;
+    }
+
+    dialog.cart-dialog::backdrop {
+      background: rgba(47, 72, 88, 0.45);
+      backdrop-filter: blur(2px);
+    }
+
+    .cart-header {
+      padding: 1.15rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg);
+    }
+
+    .cart-close {
+      background: #fff;
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: var(--ink);
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .cart-row {
+      display: grid;
+      grid-template-columns: 60px 1fr auto;
+      gap: 0.75rem;
+      align-items: center;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid #f4e6e8;
+    }
+
+    .cart-row img {
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .cart-row h4 {
+      font-size: 0.9rem;
+      line-height: 1.25;
+    }
+
+    .cart-row .unit-price {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.35rem;
+    }
+
+    .qty-ctrl button {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .remove-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 0.2rem;
+    }
+
+    .remove-btn:hover {
+      color: var(--main-dark);
+    }
+
+    .cart-footer {
+      padding: 1.1rem 1.25rem 1.4rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .pay-select {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .upi-box {
+      display: none;
+      text-align: center;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem;
+    }
+
+    .upi-box img {
+      width: 140px;
+      margin: 0 auto 0.35rem;
+      border-radius: 8px;
+    }
+
+    .checkout-msg {
+      display: none;
+      font-size: 0.85rem;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      border-radius: 10px;
+      padding: 0.7rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: #fff;
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .hero,
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <a href="#home" class="brand">
+      <img src="images/logo2.png" alt="Crumb Corner logo" />
+      <span>Crumb Corner</span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#new-arrivals">New Arrivals</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="cart-btn" id="openCartBtn" aria-haspopup="dialog" aria-controls="cartDialog">
+        <span>Cart</span>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="demo-banner">
+    <strong>Live Showcase (GitHub Pages):</strong> Interactive catalog &amp; browser cart. Full PHP + MySQL login, OTP email &amp; order backend source is in
+    <a href="https://github.com/23bmiit008-spec/crumb-corner-bakery" target="_blank" rel="noopener noreferrer">GitHub</a> (ready for Render).
+  </div>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <h1>Freshly Baked <span>Happiness</span>, Everyday.</h1>
+        <p>
+          Handcrafted cakes, fudgy brownies, crisp cookies, and aromatic hot beverages — baked fresh in Bardoli, Gujarat with traditional home-style recipes.
+        </p>
+        <div class="hero-cta">
+          <a href="#menu" class="btn-primary">Browse Menu</a>
+          <a href="#about" class="btn-outline">Our Story</a>
+        </div>
+      </div>
+
+      <div class="hero-slider" aria-label="Featured bakery photos">
+        <img class="hero-slide active" src="images/cake1.jpg" alt="Signature celebration cake" />
+        <img class="hero-slide" src="images/cake2.jpg" alt="Freshly frosted bakery cake" />
+        <img class="hero-slide" src="images/cake3.jpg" alt="Chocolate layered cake" />
+        <img class="hero-slide" src="images/cake4.jpg" alt="Artisan bakery dessert" />
+        <img class="hero-slide" src="images/cake5.jpg" alt="Crumb Corner specialty cake" />
+        <div class="slider-dots" id="sliderDots" role="tablist" aria-label="Slide controls"></div>
+      </div>
+    </section>
+
+    <section class="section" id="menu">
+      <h2 class="section-title">Our <span>Menu</span></h2>
+      <p class="section-sub">Filter by category, search flavors, and add treats to your cart.</p>
+
+      <div class="controls">
+        <div class="chips" id="categoryChips" role="group" aria-label="Product categories">
+          <button type="button" class="chip active" data-category="All">All</button>
+          <button type="button" class="chip" data-category="Cakes">Cakes</button>
+          <button type="button" class="chip" data-category="Brownie">Brownies</button>
+          <button type="button" class="chip" data-category="Cookies">Cookies</button>
+          <button type="button" class="chip" data-category="Hot Beverages">Hot Beverages</button>
+        </div>
+
+        <div class="search-sort">
+          <input type="search" id="searchInput" placeholder="Search cakes, cookies..." aria-label="Search products" />
+          <select id="sortSelect" aria-label="Sort products">
+            <option value="featured">Sort: Featured</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="section" id="new-arrivals">
+      <h2 class="section-title">New <span>Arrivals</span></h2>
+      <p class="section-sub">Seasonal favorites freshly added to our counter.</p>
+      <div class="card-grid-3">
+        <article class="arrival-card">
+          <img src="images/newA1.jpg" alt="Red Velvet Cupcakes" loading="lazy" />
+          <h3>Red Velvet Cupcakes</h3>
+        </article>
+        <article class="arrival-card">
+          <img src="images/newA2.jpg" alt="Strawberry Cheesecake" loading="lazy" />
+          <h3>Strawberry Cheesecake</h3>
+        </article>
+        <article class="arrival-card">
+          <img src="images/newA3.jpg" alt="Tiramisu" loading="lazy" />
+          <h3>Tiramisu</h3>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <h2 class="section-title">Customer <span>Feedback</span></h2>
+      <p class="section-sub">What our guests across Bardoli, Surat, and Navsari say.</p>
+      <div class="reviews-grid">
+        <article class="review-card">
+          <div class="review-head"><strong>Rohit Patel</strong><span class="review-city">Bardoli</span></div>
+          <div class="stars" aria-label="4 out of 5 stars">★★★★☆</div>
+          <p>The cakes here are always fresh and moist. The flavors are rich and delightful, making every celebration extra special.</p>
+        </article>
+        <article class="review-card">
+          <div class="review-head"><strong>Neha Shah</strong><span class="review-city">Surat</span></div>
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p>The brownies literally melt in the mouth! I love the texture and the chocolatey taste, definitely the best in town.</p>
+        </article>
+        <article class="review-card">
+          <div class="review-head"><strong>Priya Desai</strong><span class="review-city">Surat</span></div>
+          <div class="stars" aria-label="4 out of 5 stars">★★★★☆</div>
+          <p>The cupcakes are soft, spongy, and full of flavor. My kids absolutely love them! The variety is amazing and creative.</p>
+        </article>
+        <article class="review-card">
+          <div class="review-head"><strong>Amit Joshi</strong><span class="review-city">Bardoli</span></div>
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p>Hot beverages are a must-try! The coffee has a rich aroma and smooth taste. Perfect to pair with their brownies.</p>
+        </article>
+        <article class="review-card">
+          <div class="review-head"><strong>Karan Thakkar</strong><span class="review-city">Surat</span></div>
+          <div class="stars" aria-label="4 out of 5 stars">★★★★☆</div>
+          <p>Love their cheesecakes! The texture is creamy and light, just melts in the mouth. My family always orders from here.</p>
+        </article>
+        <article class="review-card">
+          <div class="review-head"><strong>Sneha Patel</strong><span class="review-city">Bardoli</span></div>
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p>Excellent service and even better taste! Every product looks beautiful and tastes heavenly. Highly recommended.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <h2 class="section-title">About <span>Us</span></h2>
+      <div class="journey-box">
+        <p>
+          Crumb Corner means more than just a bakery — it represents comfort, celebration, and the joy of sharing.
+          From our humble beginnings in Bardoli, Gujarat, we started with a small oven and a big dream. What began as a
+          single family-run bakery quickly grew into a much-loved corner for sweet indulgence in Surat and neighbouring cities.
+        </p>
+      </div>
+
+      <h2 class="section-title">Our <span>Promise</span></h2>
+      <p class="section-sub">Quality and warmth in every bite.</p>
+      <div class="promise-grid">
+        <article class="promise-card">
+          <div class="icon">🥖</div>
+          <h3>Authentic Recipes</h3>
+          <p>Traditional home-style recipes crafted with fresh ingredients.</p>
+        </article>
+        <article class="promise-card">
+          <div class="icon">❤️</div>
+          <h3>Baked With Love</h3>
+          <p>Our passion for baking is poured into every recipe every day.</p>
+        </article>
+        <article class="promise-card">
+          <div class="icon">🏷️</div>
+          <h3>Honestly Priced</h3>
+          <p>Striving to offer the best bakery treats at fair prices.</p>
+        </article>
+        <article class="promise-card">
+          <div class="icon">🏅</div>
+          <h3>Committed to Quality</h3>
+          <p>Ingredients, kitchen care, and guest service come first.</p>
+        </article>
+      </div>
+
+      <h2 class="section-title">Our <span>Bakers</span></h2>
+      <p class="section-sub">The craftspeople behind every treat.</p>
+      <div class="card-grid-3" style="max-width: 720px; margin: 0 auto;">
+        <article class="team-card">
+          <img src="images/bak1.jpg" alt="Baker Kunal Kumar" loading="lazy" />
+          <h3>Kunal Kumar</h3>
+          <p>With over 5 years of culinary experience, Kunal heads Production and New Product Development at Crumb Corner.</p>
+        </article>
+        <article class="team-card">
+          <img src="images/bak2.jpg" alt="Baker Riya Sharma" loading="lazy" />
+          <h3>Riya Sharma</h3>
+          <p>Riya specializes in creative cake designs and ensures every dessert looks like a piece of art.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <h2 class="section-title">Visit <span>Us</span></h2>
+      <p class="section-sub">Find us in Bardoli, Gujarat.</p>
+      <div class="contact-card">
+        <iframe
+          title="Crumb Corner Bakery location map"
+          src="https://www.google.com/maps?q=Mehta+Market,+A-1+%26+2,+52,+Patidar+Jin+Complex,+Sardar+Baug,+Station+Rd,+Bardoli,+Gujarat+394601&output=embed"
+          loading="lazy"
+          allowfullscreen></iframe>
+        <div class="contact-info">
+          <img src="images/logo2.png" alt="Crumb Corner logo" />
+          <h3>Crumb Corner Bakery</h3>
+          <p>Bardoli, Gujarat 394601</p>
+          <p><a href="mailto:contact@crumbcorner.in">contact@crumbcorner.in</a></p>
+          <a href="#menu" class="btn-primary">Order from Menu</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Crumb Corner Bakery. Static storefront hosted on GitHub Pages; full PHP + MySQL app in <a href="https://github.com/23bmiit008-spec/crumb-corner-bakery" style="color: var(--main-dark); text-decoration: underline;">repository</a>.</p>
+  </footer>
+
+  <dialog class="cart-dialog" id="cartDialog" aria-labelledby="cartTitle">
+    <div class="cart-header">
+      <h3 id="cartTitle">Your Cart</h3>
+      <button type="button" class="cart-close" id="closeCartBtn" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <label for="payMethod" style="font-size:0.85rem;font-weight:600;">Payment Method</label>
+      <select id="payMethod" class="pay-select">
+        <option value="Cash on Delivery">Cash on Delivery</option>
+        <option value="UPI">UPI</option>
+        <option value="Card">Credit / Debit Card</option>
+      </select>
+      <div class="upi-box" id="upiBox">
+        <img src="uploads/bhim-upi-qr-code-print.webp" alt="Sample UPI QR code" />
+        <small style="color:var(--muted);">Demo preview only — no real payment processed.</small>
+      </div>
+      <button type="button" class="btn-primary" id="checkoutBtn" style="width:100%;justify-content:center;">Place Demo Order</button>
+      <div class="checkout-msg" id="checkoutMsg" role="status"></div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const PRODUCTS = [
+      { id: 30, name: 'Biscoff Vanilla Cake', description: 'Moist vanilla cake layered with creamy Biscoff spread', price: 1500, category: 'Cakes', image: '1762149341_IMG-20251103-WA0008.jpg', diet: 'eggless', weight: '1 kg' },
+      { id: 28, name: 'Vanilla Fruit Cake', description: 'Soft vanilla sponge filled with juicy mixed fruits', price: 1000, category: 'Cakes', image: '1762149097_1759250211_3.jpeg', diet: 'eggless', weight: '2 kg' },
+      { id: 29, name: 'Dark Chocolate Pistachios', description: 'Crunchy pistachios coated in rich, velvety dark chocolate', price: 900, category: 'Cakes', image: '1762149245_IMG-20251103-WA0010.jpg', diet: 'egg', weight: '1 kg' },
+      { id: 22, name: 'Oreo Ice-Cream Cake', description: 'Oreo, chocolate, and creamy ice-cream cake', price: 600, category: 'Cakes', image: '1762145542_Oreo-Ice-Cream-Cake-1.2-735x1103.jpg', diet: 'eggless', weight: '' },
+      { id: 3, name: 'Chocolate Cake', description: 'Rich and moist chocolate cake topped with chocolate ganache', price: 500, category: 'Cakes', image: '1756309334_2.jpeg', diet: 'eggless', weight: '500g' },
+      { id: 33, name: 'Hazelnut Mocha Brownie', description: 'Rich mocha brownie infused with roasted hazelnuts', price: 500, category: 'Brownie', image: '1762149635_IMG-20251103-WA0009.jpg', diet: 'eggless', weight: '' },
+      { id: 31, name: 'Red Velvet with Nuts Brownie', description: 'Soft, fudgy red velvet brownie loaded with crunchy nuts', price: 350, category: 'Brownie', image: '1762149425_IMG-20251103-WA0016.jpg', diet: 'egg', weight: '' },
+      { id: 32, name: 'Chocolate with Ice Cream', description: 'Warm chocolate brownie paired with chilled ice cream', price: 200, category: 'Brownie', image: '1762149491_IMG-20251103-WA0003.jpg', diet: 'eggless', weight: '' },
+      { id: 21, name: 'Ice-Cream Brownie', description: 'Vanilla ice-cream topped over rich chocolate brownie', price: 100, category: 'Brownie', image: '1760768451_icecream-brownie.jpg', diet: 'eggless', weight: '' },
+      { id: 2, name: 'Chocolate Chip Cookies', description: 'Crispy cookies packed with chocolate chips', price: 200, category: 'Cookies', image: '1756309197_Golden-Brown Cookie on Marble Surface.png', diet: 'egg', weight: '1 kg' },
+      { id: 35, name: 'Oatmeal Banana Cookie', description: 'Soft and chewy cookie made with ripe bananas and wholesome oats', price: 200, category: 'Cookies', image: '1762149905_IMG-20251103-WA0007.jpg', diet: 'egg', weight: '' },
+      { id: 34, name: 'Classic Choco Crunch Cookie', description: 'Crispy, chocolatey delight with a perfect crunch in every bite', price: 180, category: 'Cookies', image: '1762149831_IMG-20251103-WA0006.jpg', diet: 'eggless', weight: '' },
+      { id: 36, name: 'Peanut Butter Cookie with Choco Shots', description: 'Rich, nutty peanut butter cookie loaded with gooey choco shots', price: 170, category: 'Cookies', image: '1762150032_IMG-20251103-WA0005.jpg', diet: 'eggless', weight: '' },
+      { id: 37, name: 'Matcha Latte', description: 'Smooth and creamy latte made with premium matcha green tea', price: 200, category: 'Hot Beverages', image: '1762150093_IMG-20251103-WA0004.jpg', diet: '', weight: '' },
+      { id: 39, name: 'Hot Chocolate with Mushroom', description: 'A rich, velvety hot chocolate infused with organic mushroom extract', price: 180, category: 'Hot Beverages', image: '1762150302_IMG-20251103-WA0018.jpg', diet: '', weight: '' },
+      { id: 38, name: 'Coffee Latte', description: 'Smooth espresso blended with steamed milk', price: 150, category: 'Hot Beverages', image: '1762150165_IMG-20251103-WA0002.jpg', diet: '', weight: '' },
+      { id: 26, name: 'Hot Coffee', description: 'Aromatic and perfectly brewed classic hot coffee', price: 100, category: 'Hot Beverages', image: '1762147389_1762084521_1760014822_hot_coffee_01.png', diet: '', weight: '' }
+    ];
+
+    const CATEGORY_LABELS = { Cakes: 'Cakes', Brownie: 'Brownies', Cookies: 'Cookies', 'Hot Beverages': 'Hot Beverages' };
+    const CART_KEY = 'crumb_corner_demo_cart_v1';
+
+    let activeCategory = 'All';
+    let cart = loadCart();
+
+    function loadCart() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(CART_KEY) || '{}');
+        return raw && typeof raw === 'object' ? raw : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveCart() {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    }
+
+    function imgPath(file) {
+      return 'uploads/' + encodeURIComponent(file);
+    }
+
+    function formatINR(num) {
+      return '₹' + Number(num).toLocaleString('en-IN');
+    }
+
+    function showToast(text) {
+      const el = document.getElementById('toast');
+      el.textContent = text;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2000);
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const sort = document.getElementById('sortSelect').value;
+
+      let list = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === 'All' || p.category === activeCategory;
+        const matchText = !query || p.name.toLowerCase().includes(query) || p.description.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+
+      if (sort === 'low') list = [...list].sort((a, b) => a.price - b.price);
+      if (sort === 'high') list = [...list].sort((a, b) => b.price - a.price);
+
+      if (!list.length) {
+        grid.innerHTML = '<div class="empty-state">No bakery items match your search. Try another keyword or category.</div>';
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const badge = p.diet === 'eggless'
+          ? '<span class="diet-badge eggless">● Eggless</span>'
+          : p.diet === 'egg'
+            ? '<span class="diet-badge egg">● Contains Egg</span>'
+            : '';
+        return `
+          <article class="product-card">
+            <div class="product-media">
+              <img src="${imgPath(p.image)}" alt="${p.name}" loading="lazy" />
+              ${badge}
+            </div>
+            <div class="product-body">
+              <span class="product-cat">${CATEGORY_LABELS[p.category] || p.category}</span>
+              <h3>${p.name}</h3>
+              <p class="product-desc">${p.description}</p>
+              <div class="product-foot">
+                <div>
+                  <span class="price">${formatINR(p.price)}</span>
+                  ${p.weight ? `<span class="weight">${p.weight}</span>` : ''}
+                </div>
+                <button type="button" class="add-btn" data-add="${p.id}">+ Add</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function updateCartUI() {
+      const entries = Object.entries(cart)
+        .map(([id, qty]) => ({ product: PRODUCTS.find(p => p.id === Number(id)), qty }))
+        .filter(e => e.product && e.qty > 0);
+
+      const totalQty = entries.reduce((sum, e) => sum + e.qty, 0);
+      const totalPrice = entries.reduce((sum, e) => sum + e.product.price * e.qty, 0);
+
+      document.getElementById('cartCount').textContent = totalQty;
+      document.getElementById('cartTotal').textContent = formatINR(totalPrice);
+
+      const listEl = document.getElementById('cartItems');
+      if (!entries.length) {
+        listEl.innerHTML = '<p style="text-align:center;color:var(--muted);padding:2rem 0;">Your cart is empty. Add something delicious!</p>';
+        document.getElementById('checkoutBtn').disabled = true;
+        return;
+      }
+
+      document.getElementById('checkoutBtn').disabled = false;
+      listEl.innerHTML = entries.map(({ product: p, qty }) => `
+        <div class="cart-row">
+          <img src="${imgPath(p.image)}" alt="${p.name}" />
+          <div>
+            <h4>${p.name}</h4>
+            <div class="unit-price">${formatINR(p.price)} × ${qty} = <strong>${formatINR(p.price * qty)}</strong></div>
+            <div class="qty-ctrl">
+              <button type="button" data-dec="${p.id}" aria-label="Decrease quantity">−</button>
+              <span>${qty}</span>
+              <button type="button" data-inc="${p.id}" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+          <button type="button" class="remove-btn" data-rm="${p.id}" aria-label="Remove ${p.name}">🗑</button>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      saveCart();
+      updateCartUI();
+      const prod = PRODUCTS.find(p => p.id === Number(id));
+      if (prod) showToast(`Added ${prod.name}`);
+    }
+
+    // Events
+    document.getElementById('categoryChips').addEventListener('click', e => {
+      const btn = e.target.closest('[data-category]');
+      if (!btn) return;
+      activeCategory = btn.dataset.category;
+      document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === btn));
+      renderProducts();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', renderProducts);
+    document.getElementById('sortSelect').addEventListener('change', renderProducts);
+
+    document.getElementById('productGrid').addEventListener('click', e => {
+      const btn = e.target.closest('[data-add]');
+      if (btn) addToCart(btn.dataset.add);
+    });
+
+    const dialog = document.getElementById('cartDialog');
+    const checkoutMsg = document.getElementById('checkoutMsg');
+
+    document.getElementById('openCartBtn').addEventListener('click', () => {
+      checkoutMsg.style.display = 'none';
+      dialog.showModal();
+    });
+
+    document.getElementById('closeCartBtn').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', e => {
+      if (e.target === dialog) dialog.close();
+    });
+
+    document.getElementById('cartItems').addEventListener('click', e => {
+      const inc = e.target.closest('[data-inc]');
+      const dec = e.target.closest('[data-dec]');
+      const rm = e.target.closest('[data-rm]');
+      if (inc) cart[inc.dataset.inc] = (cart[inc.dataset.inc] || 0) + 1;
+      if (dec) {
+        const id = dec.dataset.dec;
+        cart[id] = (cart[id] || 0) - 1;
+        if (cart[id] <= 0) delete cart[id];
+      }
+      if (rm) delete cart[rm.dataset.rm];
+      if (inc || dec || rm) {
+        saveCart();
+        updateCartUI();
+      }
+    });
+
+    document.getElementById('payMethod').addEventListener('change', e => {
+      document.getElementById('upiBox').style.display = e.target.value === 'UPI' ? 'block' : 'none';
+    });
+
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      const method = document.getElementById('payMethod').value;
+      const total = document.getElementById('cartTotal').textContent;
+      const orderRef = 'CC-' + Math.floor(100000 + Math.random() * 900000);
+      cart = {};
+      saveCart();
+      updateCartUI();
+      checkoutMsg.style.display = 'block';
+      checkoutMsg.textContent = `Demo order ${orderRef} placed (${total}, ${method}). Note: This GitHub Pages preview stores data locally in your browser; deploy the PHP + MySQL app on Render for real persisted orders.`;
+    });
+
+    // Hero Slider
+    const slides = Array.from(document.querySelectorAll('.hero-slide'));
+    const dotsEl = document.getElementById('sliderDots');
+    let slideIdx = 0;
+
+    dotsEl.innerHTML = slides.map((_, i) => `<button type="button" class="slider-dot${i === 0 ? ' active' : ''}" data-slide="${i}" aria-label="Show slide ${i + 1}"></button>`).join('');
+    const dots = Array.from(dotsEl.querySelectorAll('.slider-dot'));
+
+    function setSlide(i) {
+      slideIdx = (i + slides.length) % slides.length;
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === slideIdx));
+      dots.forEach((d, idx) => d.classList.toggle('active', idx === slideIdx));
+    }
+
+    dotsEl.addEventListener('click', e => {
+      const dot = e.target.closest('[data-slide]');
+      if (dot) setSlide(Number(dot.dataset.slide));
+    });
+
+    setInterval(() => setSlide(slideIdx + 1), 4000);
+
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+
+</html>

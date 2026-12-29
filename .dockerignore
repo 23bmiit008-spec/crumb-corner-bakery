@@ -1,7 +1,10 @@
 .git
 .gitignore
+.gitattributes
+.nojekyll
 .env
 .env.*
+index.html
 database/
 nbproject/
 PHPMailer-6.11.1 (1)/
